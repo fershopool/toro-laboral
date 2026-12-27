@@ -367,3 +367,18 @@ footer .brand-logo{height:56px}
 /* Páginas interiores */
 body.interior main{padding-top:var(--nav-h)}
 @media (min-width:900px){.nav-links a.active{color:var(--gold)!important}}
+
+/* Embudo de WhatsApp */
+.funnel{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:18px;padding:26px 22px;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.funnel::backdrop{background:rgba(11,26,51,.65)}
+.funnel h2{font-family:var(--serif);font-size:1.7rem;line-height:1.2;margin:4px 0 18px}
+.funnel-n{margin:0;font-size:.78rem;color:var(--gold-ink)}
+.funnel-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
+.funnel-ops,.funnel form{display:grid;gap:8px}
+.funnel-op{text-align:left;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.funnel-op:hover,.funnel-op:focus-visible{border-color:var(--gold)}
+.funnel input{font:inherit;font-size:1rem;padding:13px 16px;border:1px solid var(--line);border-radius:12px}
+.funnel .btn{justify-content:center}
+.funnel-foot{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;font-size:.82rem}
+.funnel-foot button,.funnel-foot a{border:0;background:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+.funnel-foot a{margin-left:auto}

@@ -127,4 +127,95 @@
     window.open('https://wa.me/525554624076?text=' + encodeURIComponent(text), '_blank', 'noopener');
     status.textContent = 'Se abrió WhatsApp con tu mensaje. Revisa y envíalo desde la app.';
   });
+
+  /* ---- Embudo de WhatsApp: preguntas cortas y mensaje resumido al licenciado ---- */
+  var WA = 'https://wa.me/525554624076?text=';
+  // [etiqueta, pregunta, opciones | null = texto libre]
+  var P = [
+    ['Caso', '¿Qué te pasó?', ['Me despidieron', 'Me obligaron a renunciar', 'No me pagaron mi finiquito', 'Acoso u hostigamiento', 'Otro problema laboral']],
+    ['Cuándo', '¿Cuándo pasó?', ['Esta semana', 'Hace menos de un mes', 'Hace 1 a 2 meses', 'Hace más de 2 meses', 'Sigue pasando']],
+    ['Firmé', '¿Firmaste algo?', ['Nada', 'Renuncia', 'Finiquito', 'Hoja en blanco', 'No sé qué firmé']],
+    ['Antigüedad', '¿Cuánto tiempo trabajaste ahí?', ['Menos de 1 año', '1 a 3 años', '3 a 10 años', 'Más de 10 años']],
+    ['Ciudad', '¿Dónde trabajabas?', ['CDMX', 'Querétaro', 'Guadalajara', 'Otra ciudad']],
+    ['Nombre', '¿Cómo te llamas?', null]
+  ];
+  var dlg = document.createElement('dialog');
+  if (dlg.showModal) {
+    dlg.className = 'funnel';
+    dlg.setAttribute('aria-labelledby', 'funnel-q');
+    document.body.appendChild(dlg);
+    var r = [];
+
+    function el(tag, text, cls) {
+      var e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function button(text, cls, fn) {
+      var b = el('button', text, cls);
+      b.type = 'button';
+      b.addEventListener('click', fn);
+      return b;
+    }
+    function link(text, cls, msg) {
+      var a = el('a', text, cls);
+      a.href = WA + encodeURIComponent(msg);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.addEventListener('click', function () { dlg.close(); });
+      return a;
+    }
+    function mensaje() {
+      var urgente = r[2] === 'Hoja en blanco' ||
+        (/despidieron|renunciar/.test(r[0]) && /2 meses/.test(r[1]));
+      return (urgente ? '*URGENTE*\n' : '') + 'Hola, quisiera una asesoría gratuita.\n\n' +
+        P.map(function (p, i) { return p[0] + ': ' + r[i]; }).join('\n');
+    }
+    function step(n) {
+      var done = n === P.length;
+      var q = el('h2', done ? 'Listo, ' + r[n - 1] : P[n][1]);
+      q.id = 'funnel-q';
+      var close = button('×', 'funnel-x', function () { dlg.close(); });
+      close.setAttribute('aria-label', 'Cerrar');
+      var box = el('div', '', 'funnel-ops');
+      dlg.replaceChildren(close, el('p', done ? 'Último paso' : 'Pregunta ' + (n + 1) + ' de ' + P.length, 'funnel-n'), q, box);
+
+      if (done) {
+        box.append(el('p', 'Tu resumen ya va escrito. Solo presiona enviar en WhatsApp.'),
+          link('Enviar al licenciado', 'btn btn-navy', mensaje()));
+      } else if (P[n][2]) {
+        P[n][2].forEach(function (o) {
+          box.appendChild(button(o, 'funnel-op', function () { r[n] = o; step(n + 1); }));
+        });
+      } else {
+        var f = el('form'), input = el('input');
+        input.required = true;
+        input.maxLength = 60;
+        input.autocomplete = 'given-name';
+        input.setAttribute('aria-labelledby', 'funnel-q');
+        var ok = el('button', 'Continuar', 'btn btn-navy');
+        f.append(input, ok);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          r[n] = input.value.trim();
+          if (r[n]) step(n + 1);
+        });
+        box.appendChild(f);
+      }
+      var foot = el('p', '', 'funnel-foot');
+      if (n > 0) foot.appendChild(button('← Atrás', '', function () { step(n - 1); }));
+      if (!done) foot.appendChild(link('Escribir sin responder', '', 'Hola, quisiera una asesoría inicial gratuita.'));
+      dlg.appendChild(foot);
+    }
+
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        r = [];
+        step(0);
+        dlg.showModal();
+      });
+    });
+  }
 })();
