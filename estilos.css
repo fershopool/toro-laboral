@@ -383,12 +383,9 @@ body.interior main{padding-top:var(--nav-h)}
 .funnel-foot button,.funnel-foot a{border:0;background:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
 .funnel-foot a{margin-left:auto}
 
-/* Resumen de servicios en inicio */
-.resumen{list-style:none;margin:2.4rem 0;padding:0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.resumen li{border-top:1px solid var(--line);padding:18px 0}
-.resumen h3{font-family:var(--serif);font-size:1.3rem;margin:0 0 .4rem}
-.resumen p{margin:0;color:var(--muted);font-size:.95rem}
-.hero-sub strong{color:var(--gold);font-weight:600}
+.hero-fee{display:inline-block;margin:0 0 1rem;padding:8px 16px;border:1px solid var(--gold);border-radius:14px;max-width:34ch;line-height:1.5;background:rgba(11,26,51,.6);font-size:1rem;color:var(--cream)}
+.hero-fee strong{color:#F6E3A8;font-weight:600}
+.js .hero .hero-fee.rise{animation-delay:1.05s}
 
 /* Portada: foto más visible y retrato alineado arriba en Firma */
 .hero-glow{opacity:.5}.ready .hero-glow{opacity:.5}
