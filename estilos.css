@@ -390,3 +390,8 @@ body.interior main{padding-top:var(--nav-h)}
 /* Portada: foto más visible y retrato alineado arriba en Firma */
 .hero-glow{opacity:.5}.ready .hero-glow{opacity:.5}
 @media (min-width:900px){.firma-grid{align-items:start}}
+
+/* Celular: la estatuilla recortada va por delante del recuadro del 20% */
+.hero-front{z-index:3;pointer-events:none;-webkit-mask-image:none;mask-image:none;filter:brightness(.85) drop-shadow(-6px 8px 10px rgba(0,0,0,.55))}
+@media (min-width:900px){.hero-front{display:none}}
+@media (max-width:899px){.hero-fee{width:90%;max-width:420px;padding-right:24%}}

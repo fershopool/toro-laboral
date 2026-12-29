@@ -7,6 +7,7 @@
   var bar = document.getElementById('progress-bar');
   var heroMedia = document.getElementById('hero-media');
   var hero = document.getElementById('inicio');
+  var heroFront = document.querySelector('.hero-front');
   var ticking = false;
 
   /* ---- Intro: espera foto + fuentes y lanza la secuencia ---- */
@@ -29,6 +30,7 @@
     nav.classList.toggle('scrolled', y > 24 || !hero);
     if (!reduce && heroMedia && y < hero.offsetHeight) {
       heroMedia.style.transform = 'translate3d(0,' + (y * (window.innerWidth < 900 ? 0.12 : 0.32)).toFixed(1) + 'px,0)';
+      if (heroFront) heroFront.style.transform = heroMedia.style.transform;
     }
     ticking = false;
   }
